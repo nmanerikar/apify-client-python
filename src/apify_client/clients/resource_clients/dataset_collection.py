@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 from apify_client._utils import filter_out_none_values_recursively
 from apify_client.clients.base import ResourceCollectionClient, ResourceCollectionClientAsync
@@ -23,6 +23,7 @@ class DatasetCollectionClient(ResourceCollectionClient):
         limit: int | None = None,
         offset: int | None = None,
         desc: bool | None = None,
+        ownership: Literal['ownedByMe', 'sharedWithMe'] | None = None,
     ) -> ListPage[dict]:
         """List the available datasets.
 
@@ -33,11 +34,13 @@ class DatasetCollectionClient(ResourceCollectionClient):
             limit: How many datasets to retrieve.
             offset: What dataset to include as first when retrieving the list.
             desc: Whether to sort the datasets in descending order based on their modification date.
+            ownership: Filter by ownership. 'ownedByMe' returns only user's own datasets,
+                'sharedWithMe' returns only datasets shared with the user.
 
         Returns:
             The list of available datasets matching the specified filters.
         """
-        return self._list(unnamed=unnamed, limit=limit, offset=offset, desc=desc)
+        return self._list(unnamed=unnamed, limit=limit, offset=offset, desc=desc, ownership=ownership)
 
     def get_or_create(self, *, name: str | None = None, schema: dict | None = None) -> dict:
         """Retrieve a named dataset, or create a new one when it doesn't exist.
@@ -68,6 +71,7 @@ class DatasetCollectionClientAsync(ResourceCollectionClientAsync):
         limit: int | None = None,
         offset: int | None = None,
         desc: bool | None = None,
+        ownership: Literal['ownedByMe', 'sharedWithMe'] | None = None,
     ) -> ListPage[dict]:
         """List the available datasets.
 
@@ -78,11 +82,13 @@ class DatasetCollectionClientAsync(ResourceCollectionClientAsync):
             limit: How many datasets to retrieve.
             offset: What dataset to include as first when retrieving the list.
             desc: Whether to sort the datasets in descending order based on their modification date.
+            ownership: Filter by ownership. 'ownedByMe' returns only user's own datasets,
+                'sharedWithMe' returns only datasets shared with the user.
 
         Returns:
             The list of available datasets matching the specified filters.
         """
-        return await self._list(unnamed=unnamed, limit=limit, offset=offset, desc=desc)
+        return await self._list(unnamed=unnamed, limit=limit, offset=offset, desc=desc, ownership=ownership)
 
     async def get_or_create(
         self,

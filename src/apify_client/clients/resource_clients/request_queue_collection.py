@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 from apify_client.clients.base import ResourceCollectionClient, ResourceCollectionClientAsync
 
@@ -22,6 +22,7 @@ class RequestQueueCollectionClient(ResourceCollectionClient):
         limit: int | None = None,
         offset: int | None = None,
         desc: bool | None = None,
+        ownership: Literal['ownedByMe', 'sharedWithMe'] | None = None,
     ) -> ListPage[dict]:
         """List the available request queues.
 
@@ -31,12 +32,14 @@ class RequestQueueCollectionClient(ResourceCollectionClient):
             unnamed: Whether to include unnamed request queues in the list.
             limit: How many request queues to retrieve.
             offset: What request queue to include as first when retrieving the list.
-            desc: Whether to sort therequest queues in descending order based on their modification date.
+            desc: Whether to sort the request queues in descending order based on their modification date.
+            ownership: Filter by ownership. 'ownedByMe' returns only user's own request queues,
+                'sharedWithMe' returns only request queues shared with the user.
 
         Returns:
             The list of available request queues matching the specified filters.
         """
-        return self._list(unnamed=unnamed, limit=limit, offset=offset, desc=desc)
+        return self._list(unnamed=unnamed, limit=limit, offset=offset, desc=desc, ownership=ownership)
 
     def get_or_create(self, *, name: str | None = None) -> dict:
         """Retrieve a named request queue, or create a new one when it doesn't exist.
@@ -66,6 +69,7 @@ class RequestQueueCollectionClientAsync(ResourceCollectionClientAsync):
         limit: int | None = None,
         offset: int | None = None,
         desc: bool | None = None,
+        ownership: Literal['ownedByMe', 'sharedWithMe'] | None = None,
     ) -> ListPage[dict]:
         """List the available request queues.
 
@@ -75,12 +79,14 @@ class RequestQueueCollectionClientAsync(ResourceCollectionClientAsync):
             unnamed: Whether to include unnamed request queues in the list.
             limit: How many request queues to retrieve.
             offset: What request queue to include as first when retrieving the list.
-            desc: Whether to sort therequest queues in descending order based on their modification date.
+            desc: Whether to sort the request queues in descending order based on their modification date.
+            ownership: Filter by ownership. 'ownedByMe' returns only user's own request queues,
+                'sharedWithMe' returns only request queues shared with the user.
 
         Returns:
             The list of available request queues matching the specified filters.
         """
-        return await self._list(unnamed=unnamed, limit=limit, offset=offset, desc=desc)
+        return await self._list(unnamed=unnamed, limit=limit, offset=offset, desc=desc, ownership=ownership)
 
     async def get_or_create(self, *, name: str | None = None) -> dict:
         """Retrieve a named request queue, or create a new one when it doesn't exist.

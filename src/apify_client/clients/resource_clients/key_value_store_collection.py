@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 from apify_client._utils import filter_out_none_values_recursively
 from apify_client.clients.base import ResourceCollectionClient, ResourceCollectionClientAsync
@@ -23,6 +23,7 @@ class KeyValueStoreCollectionClient(ResourceCollectionClient):
         limit: int | None = None,
         offset: int | None = None,
         desc: bool | None = None,
+        ownership: Literal['ownedByMe', 'sharedWithMe'] | None = None,
     ) -> ListPage[dict]:
         """List the available key-value stores.
 
@@ -33,11 +34,13 @@ class KeyValueStoreCollectionClient(ResourceCollectionClient):
             limit: How many key-value stores to retrieve.
             offset: What key-value store to include as first when retrieving the list.
             desc: Whether to sort the key-value stores in descending order based on their modification date.
+            ownership: Filter by ownership. 'ownedByMe' returns only user's own key-value stores,
+                'sharedWithMe' returns only key-value stores shared with the user.
 
         Returns:
             The list of available key-value stores matching the specified filters.
         """
-        return self._list(unnamed=unnamed, limit=limit, offset=offset, desc=desc)
+        return self._list(unnamed=unnamed, limit=limit, offset=offset, desc=desc, ownership=ownership)
 
     def get_or_create(
         self,
@@ -73,6 +76,7 @@ class KeyValueStoreCollectionClientAsync(ResourceCollectionClientAsync):
         limit: int | None = None,
         offset: int | None = None,
         desc: bool | None = None,
+        ownership: Literal['ownedByMe', 'sharedWithMe'] | None = None,
     ) -> ListPage[dict]:
         """List the available key-value stores.
 
@@ -83,11 +87,13 @@ class KeyValueStoreCollectionClientAsync(ResourceCollectionClientAsync):
             limit: How many key-value stores to retrieve.
             offset: What key-value store to include as first when retrieving the list.
             desc: Whether to sort the key-value stores in descending order based on their modification date.
+            ownership: Filter by ownership. 'ownedByMe' returns only user's own key-value stores,
+                'sharedWithMe' returns only key-value stores shared with the user.
 
         Returns:
             The list of available key-value stores matching the specified filters.
         """
-        return await self._list(unnamed=unnamed, limit=limit, offset=offset, desc=desc)
+        return await self._list(unnamed=unnamed, limit=limit, offset=offset, desc=desc, ownership=ownership)
 
     async def get_or_create(
         self,
